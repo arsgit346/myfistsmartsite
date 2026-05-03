@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Film AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="card">
+
+<div class="top">
+<h1>🎬 Film AI</h1>
+<div class="credits">💎 <span id="credits">600</span></div>
+</div>
+
+<form method="post" onsubmit="return spendCredits()">
+
+<div class="field">
+<textarea name="mood_input" placeholder="настроение..." required></textarea>
+</div>
+
+<div class="field">
+<textarea name="message" placeholder="жанр" required>{{ user_input if user_input else '' }}</textarea>
+</div>
+
+<button>Найти фильм (-140)</button>
+
+</form>
+
+{% if mood and result %}
+<div class="result">
+<div class="block">
+<span>🎭</span>
+<p>{{ mood }}</p>
+</div>
+
+<div class="block big">
+<span>🎬</span>
+<h2>{{ result }}</h2>
+</div>
+</div>
+{% endif %}
+
+</div>
+
+</div>
+
+<script>
+let credits = 600;
+
+function spendCredits() {
+    if (credits < 140) {
+        alert("нет кредитов");
+        return false;
+    }
+    credits -= 140;
+    document.getElementById("credits").innerText = credits;
+    return true;
+}
+</script>
+
+</body>
+</html>
